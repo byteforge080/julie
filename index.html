@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Julie 💖</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+
+*{
+  margin:0;
+  padding:0;
+  font-family:Poppins,sans-serif;
+  box-sizing:border-box;
+}
+
+body{
+  min-height:100vh;
+  overflow-x:hidden;
+  background:linear-gradient(135deg,#0a0014,#1a0025,#2a003f);
+  color:white;
+}
+
+/* GLASS */
+.glass{
+  background:rgba(255,255,255,0.08);
+  backdrop-filter:blur(18px);
+  border:1px solid rgba(255,255,255,0.15);
+  border-radius:20px;
+  box-shadow:0 10px 40px rgba(0,0,0,0.5);
+}
+
+/* NAV */
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:14px 20px;
+  flex-wrap:wrap;
+  gap:10px;
+}
+
+nav h2{
+  color:#ffb3ff;
+  font-size:18px;
+}
+
+nav button{
+  background:none;
+  border:1px solid rgba(255,255,255,0.2);
+  color:#ffb3ff;
+  margin:5px;
+  padding:8px 12px;
+  border-radius:12px;
+  cursor:pointer;
+  font-size:14px;
+}
+
+nav button:hover{
+  color:#ff4fd8;
+  border-color:#ff4fd8;
+}
+
+/* PAGE */
+.page{
+  display:none;
+  min-height:calc(100vh - 80px);
+  padding:20px;
+  animation:fade 0.7s ease;
+}
+
+.active{
+  display:block;
+}
+
+@keyframes fade{
+  from{opacity:0; transform:translateY(10px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+/* HERO */
+.hero{
+  text-align:center;
+  margin-top:40px;
+  padding:10px;
+}
+
+.hero h1{
+  font-size:clamp(1.8rem,5vw,3rem);
+  background:linear-gradient(90deg,#ff4fd8,#9b5cff);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.hero p{
+  margin-top:10px;
+  font-size:14px;
+  opacity:0.8;
+}
+
+/* CARD */
+.card{
+  margin:25px auto;
+  width:100%;
+  max-width:500px;
+  padding:18px;
+}
+
+.card h2{
+  font-size:18px;
+}
+
+.card p{
+  font-size:14px;
+  line-height:1.6;
+}
+
+/* HEARTS */
+.heart{
+  position:absolute;
+  width:12px;
+  height:12px;
+  background:pink;
+  transform:rotate(45deg);
+  animation:float 6s linear infinite;
+  opacity:0.5;
+}
+
+.heart:before,
+.heart:after{
+  content:"";
+  position:absolute;
+  width:12px;
+  height:12px;
+  background:pink;
+  border-radius:50%;
+}
+
+.heart:before{top:-6px;left:0;}
+.heart:after{left:-6px;top:0;}
+
+@keyframes float{
+  0%{transform:translateY(0) rotate(45deg);opacity:0;}
+  50%{opacity:0.7;}
+  100%{transform:translateY(-700px) rotate(45deg);opacity:0;}
+}
+
+/* MOBILE TWEAKS */
+@media (max-width:600px){
+  nav{
+    justify-content:center;
+  }
+
+  nav h2{
+    width:100%;
+    text-align:center;
+  }
+
+  .hero{
+    margin-top:20px;
+  }
+
+  .card{
+    margin:15px auto;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav class="glass">
+  <h2>💖 For Julie</h2>
+  <div>
+    <button onclick="showPage('home')">Home</button>
+    <button onclick="showPage('flowers')">Flowers</button>
+    <button onclick="showPage('chocolate')">Chocolate</button>
+  </div>
+</nav>
+
+<!-- HOME -->
+<div id="home" class="page active">
+  <div class="hero">
+    <h1>Julie, You Are Awesome 💜</h1>
+    <p>A small world made of love, pink dreams & purple skies</p>
+  </div>
+
+  <div class="card glass">
+    <h2>💌 Message</h2>
+    <p>
+      This website is made just for you, Julie.  
+      Every heartbeat, every color, every animation carries your name.
+    </p>
+  </div>
+</div>
+
+<!-- FLOWERS -->
+<div id="flowers" class="page">
+  <div class="hero">
+    <h1>🌸 Lotus – Her Flower</h1>
+    <p>Pure, elegant, and calm like her presence</p>
+  </div>
+
+  <div class="card glass">
+    <h2>🌿 Meaning</h2>
+    <p>
+      The lotus blooms beautifully even in muddy water.  
+      That’s how her beauty feels—pure no matter what.
+    </p>
+  </div>
+</div>
+
+<!-- CHOCOLATE -->
+<div id="chocolate" class="page">
+  <div class="hero">
+    <h1>🍫 Crispello – Her Chocolate</h1>
+    <p>Sweet, crunchy, unforgettable</p>
+  </div>
+
+  <div class="card glass">
+    <h2>✨ Why it matters</h2>
+    <p>
+      Even chocolate becomes special when it’s hers.  
+      Small things she loves become my favorite things too.
+    </p>
+  </div>
+</div>
+
+<script>
+// PAGE SWITCH
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>{
+    p.classList.remove('active');
+  });
+  document.getElementById(id).classList.add('active');
+}
+
+// FLOATING HEARTS
+function createHeart(){
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.style.left = Math.random()*window.innerWidth + "px";
+  heart.style.top = "100vh";
+  document.body.appendChild(heart);
+
+  setTimeout(()=>heart.remove(),6000);
+}
+
+setInterval(createHeart,300);
+</script>
+
+</body>
+</html>
